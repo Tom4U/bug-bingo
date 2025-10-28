@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Bug Bingo</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f9f9f9;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      width: 90%;
+      max-width: 1000px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    td.active {
+      background-color: #c8f7c5;
+    }
+    td:hover {
+      background-color: #e0f7fa;
+    }
+  </style>
+</head>
+<body>
+  <h1>🐞 Bug Bingo</h1>
+  <table id="bingo">
+    <tbody>
+      <tr>
+        <td>„War nur schnell gefixt…“</td>
+        <td>„Was macht diese Methode eigentlich?“</td>
+        <td>„Tests? Später vielleicht…“</td>
+        <td>„Diese Variable heißt einfach <code>x</code>“</td>
+        <td>„Refactoring? Irgendwann mal…“</td>
+      </tr>
+      <tr>
+        <td>Copy-Paste aus altem Projekt</td>
+        <td>Zahl mitten im Code, ohne Erklärung</td>
+        <td>Kommentar: „Wird noch verbessert“</td>
+        <td>Keine Fehlerbehandlung</td>
+        <td>Rückgabe: <code>null</code></td>
+      </tr>
+      <tr>
+        <td>Funktion mit mehr als 2 Parametern</td>
+        <td>„Wenn das klappt, ist's ein Wunder“</td>
+        <td>TODO-Kommentar nie erledigt</td>
+        <td>Alles in einer Klasse</td>
+        <td>„Das ist halt Legacy…“</td>
+      </tr>
+      <tr>
+        <td>Test vergessen, aber deployed</td>
+        <td>„Ich versteh meinen eigenen Code nicht mehr“</td>
+        <td>Methode, die alles kann</td>
+        <td>Ein <code>if</code> mit zu vielen Bedingungen</td>
+        <td>„Das hat der Kollege geschrieben…“</td>
+      </tr>
+      <tr>
+        <td>Alles in einer Datei</td>
+        <td>Setter und Getter für alles</td>
+        <td>Kommentar, statt Klartext-Code</td>
+        <td>„Das war ein schneller Hotfix“</td>
+        <td>„Ich hab's aus StackOverflow“</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    const table = document.getElementById('bingo');
+    const cells = table.getElementsByTagName('td');
+
+    // Lade gespeicherten Zustand
+    window.addEventListener('load', () => {
+      Array.from(cells).forEach((cell, index) => {
+        if (sessionStorage.getItem('cell-' + index) === 'active') {
+          cell.classList.add('active');
+        }
+        cell.addEventListener('click', () => {
+          cell.classList.toggle('active');
+          if (cell.classList.contains('active')) {
+            sessionStorage.setItem('cell-' + index, 'active');
+          } else {
+            sessionStorage.removeItem('cell-' + index);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
